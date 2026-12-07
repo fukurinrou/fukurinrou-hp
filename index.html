@@ -437,6 +437,29 @@
 </header>
 
 <main id="top">
+  <aside id="new-year-hours" aria-label="年末年始の営業案内" hidden>
+    <div class="notice-bar"><div class="wrap">
+      <strong>年末年始の休業のお知らせ</strong><br>
+      2026年12月30日（水）から2027年1月3日（日）の昼まで休業いたします。<br>
+      1月3日（日）は夕方17:30から通常どおり営業いたします。
+    </div></div>
+  </aside>
+  <script>
+    (() => {
+      const notice = document.getElementById('new-year-hours');
+      const expiresAt = Date.parse('2027-01-04T00:00:00+09:00');
+      let timer;
+      function updateNotice() {
+        clearTimeout(timer);
+        const remaining = expiresAt - Date.now();
+        notice.hidden = remaining <= 0;
+        if (remaining > 0) timer = setTimeout(updateNotice, Math.min(remaining, 86400000));
+      }
+      updateNotice();
+      window.addEventListener('pageshow', updateNotice);
+      document.addEventListener('visibilitychange', updateNotice);
+    })();
+  </script>
   <div class="notice-bar"><div class="wrap">季節のお知らせ・新商品は <a data-link="instagram" href="https://www.instagram.com/fukurinrou/">Instagram</a> で発信しています。</div></div>
 
   <section class="hero" aria-labelledby="hero-title">
